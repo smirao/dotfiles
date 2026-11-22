@@ -9,7 +9,7 @@
   "modules-center": ["clock"],
   "modules-right": ["pulseaudio", "network", "cpu", "memory", "tray"],
   "sway/workspaces": { "disable-scroll": true, "all-outputs": true },
-  "clock": { "format": "{:%a %b %d   %I:%M %p}" },
+  "clock": { "format": "{:%a %b %d   %H:%M}" },
   "cpu": { "format": "CPU {usage}%" },
   "memory": { "format": "MEM {percentage}%" },
   "network": {
