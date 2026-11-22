@@ -1,0 +1,53 @@
+* {
+    font-family: "JetBrainsMono Nerd Font Mono";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar,
+window#waybar>box {
+    background: transparent;
+    background-color: transparent;
+    color: #c0caf5;
+}
+
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#tray,
+#mode {
+    background: #1f2335;
+    padding: 0 12px;
+    margin: 4px 4px;
+    border-radius: 12px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: #a9b1d6;
+    background: transparent;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: #1f2335;
+    background: #7aa2f7;
+    border-radius: 10px;
+}
+
+#workspaces button.urgent {
+    color: #1f2335;
+    background: #f7768e;
+}
+
+tooltip {
+    background: #1f2335;
+    border-radius: 10px;
+}

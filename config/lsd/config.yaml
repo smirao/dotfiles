@@ -1,0 +1,13 @@
+color:
+  theme: custom
+
+blocks:
+  - permission
+  - size
+  - date
+  - name
+
+date: "+%b %d %H:%M"
+
+sorting:
+  dir-grouping: first

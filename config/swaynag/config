@@ -1,0 +1,16 @@
+[warning]
+edge=bottom
+background=24283b
+text=c0caf5
+border=7aa2f7
+border-bottom=7aa2f7
+border-bottom-size=1
+button-background=3b4261
+button-text=c0caf5
+button-border=7aa2f7
+button-border-size=1
+button-gap=8
+button-padding=4
+button-margin-right=16
+message-padding=16
+font=JetBrainsMono Nerd Font 10

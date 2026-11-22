@@ -1,0 +1,21 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "modules-left": ["sway/workspaces", "sway/mode"],
+  "modules-center": ["clock"],
+  "modules-right": ["pulseaudio", "network", "cpu", "memory", "tray"],
+  "sway/workspaces": { "disable-scroll": true, "all-outputs": true },
+  "clock": { "format": "{:%a %b %d   %I:%M %p}" },
+  "cpu": { "format": "CPU {usage}%" },
+  "memory": { "format": "MEM {percentage}%" },
+  "network": {
+    "format-wifi": "{essid}",
+    "format-ethernet": "wired",
+    "format-disconnected": "offline"
+  },
+  "pulseaudio": { "format": "VOL {volume}%", "format-muted": "muted" }
+}

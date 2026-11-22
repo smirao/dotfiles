@@ -1,0 +1,38 @@
+user: 111
+group: 111
+permission:
+  read: 149
+  write: 179
+  exec: 204
+  exec-sticky: 183
+  no-access: 60
+  octal: 117
+  acl: 117
+  context: 117
+date:
+  hour-old: 117
+  day-old: 111
+  older: 60
+size:
+  none: 60
+  small: 149
+  medium: 179
+  large: 204
+inode:
+  valid: 183
+  invalid: 60
+links:
+  valid: 183
+  invalid: 60
+tree-edge: 60
+git-status:
+  default: 60
+  unmodified: 60
+  ignored: 60
+  new-in-index: 149
+  new-in-workdir: 149
+  typechange: 179
+  deleted: 204
+  renamed: 117
+  modified: 179
+  conflicted: 204
