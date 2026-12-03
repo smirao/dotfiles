@@ -2,10 +2,10 @@ vim.g.mapleader = " "
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
-  vim.fn.system({
-    "git", "clone", "--filter=blob:none",
-    "https://github.com/folke/lazy.nvim.git", "--branch=stable", lazypath,
-  })
+    vim.fn.system({
+        "git", "clone", "--filter=blob:none",
+        "https://github.com/folke/lazy.nvim.git", "--branch=stable", lazypath,
+    })
 end
 vim.opt.rtp:prepend(lazypath)
 
@@ -23,120 +23,137 @@ vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 
 require("lazy").setup({
-  {
-    "folke/tokyonight.nvim",
-    lazy = false,
-    priority = 1000,
-    opts = { style = "storm" },
-    config = function(_, opts)
-      require("tokyonight").setup(opts)
-      vim.cmd.colorscheme("tokyonight-storm")
-    end,
-  },
-
-  -- Completion menu
-  {
-    "saghen/blink.cmp",
-    version = "1.*",
-    dependencies = { "rafamadriz/friendly-snippets" },
-    opts = {
-      keymap = { preset = "super-tab" },
-      completion = { documentation = { auto_show = true } },
-      sources = { default = { "lsp", "path", "snippets", "buffer" } },
-      signature = { enabled = true },
-    },
-  },
-
-  -- Language servers
-  { "mason-org/mason.nvim", opts = {} },
-  { "neovim/nvim-lspconfig" },
-  {
-    "mason-org/mason-lspconfig.nvim",
-    dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig", "saghen/blink.cmp" },
-    config = function()
-      vim.lsp.config("*", {
-        capabilities = require("blink.cmp").get_lsp_capabilities(),
-      })
-      require("mason-lspconfig").setup({
-        ensure_installed = {
-          "clangd", "rust_analyzer", "pyright", "ts_ls",
-          "html", "cssls", "emmet_language_server",
+    {
+        "folke/tokyonight.nvim",
+        lazy = false,
+        priority = 1000,
+        opts = {
+            style = "storm",
+            transparent = true,
+            styles = {
+                sidebars = "transparent",
+                floats = "transparent",
+            },
         },
-        automatic_enable = true,
-      })
-    end,
-  },
-
-  -- Syntax highlighting
-  {
-    "nvim-treesitter/nvim-treesitter",
-    lazy = false,
-    build = ":TSUpdate",
-    config = function()
-      require("nvim-treesitter").install({
-        "c", "cpp", "rust", "python", "javascript", "html", "css", "lua",
-      })
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "c", "cpp", "rust", "python", "javascript", "html", "css", "lua" },
-        callback = function() pcall(vim.treesitter.start) end,
-      })
-    end,
-  },
-
-  -- Fuzzy finder
-  {
-    "nvim-telescope/telescope.nvim",
-    dependencies = { "nvim-lua/plenary.nvim" },
-    cmd = "Telescope",
-    keys = {
-      { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
-      { "<leader>fg", "<cmd>Telescope live_grep<cr>",  desc = "Search text" },
-      { "<leader>fb", "<cmd>Telescope buffers<cr>",    desc = "Open buffers" },
-      { "<leader>fh", "<cmd>Telescope help_tags<cr>",  desc = "Help" },
+        config = function(_, opts)
+            require("tokyonight").setup(opts)
+            vim.cmd.colorscheme("tokyonight-storm")
+        end,
     },
-  },
+    {
+        "folke/lazydev.nvim",
+        ft = "lua",
+        opts = {
+            library = {
+                { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+            },
+        },
+    },
 
-  -- File tree sidebar
-  {
-    "nvim-neo-tree/neo-tree.nvim",
-    branch = "v3.x",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "MunifTanjim/nui.nvim",
-      "nvim-tree/nvim-web-devicons",
+    -- Completion menu
+    {
+        "saghen/blink.cmp",
+        version = "1.*",
+        dependencies = { "rafamadriz/friendly-snippets" },
+        opts = {
+            keymap = { preset = "super-tab" },
+            completion = { documentation = { auto_show = true } },
+            sources = { default = { "lsp", "path", "snippets", "buffer" } },
+            signature = { enabled = true },
+        },
     },
-    cmd = "Neotree",
-    keys = {
-      { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle file tree" },
-    },
-    opts = {
-      filesystem = {
-        follow_current_file = { enabled = true },
-        use_libuv_file_watcher = true,
-      },
-    },
-  },
 
-  -- Format on save
-  {
-    "stevearc/conform.nvim",
-    event = "BufWritePre",
-    opts = {
-      formatters_by_ft = {
-        c = { "clang-format" },
-        cpp = { "clang-format" },
-        rust = { "rustfmt" },
-        python = { "black" },
-        javascript = { "prettier" },
-        html = { "prettier" },
-        css = { "prettier" },
-      },
-      format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
+    -- Language servers
+    { "mason-org/mason.nvim", opts = {} },
+    { "neovim/nvim-lspconfig" },
+    {
+        "mason-org/mason-lspconfig.nvim",
+        dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig", "saghen/blink.cmp" },
+        config = function()
+            vim.lsp.config("*", {
+                capabilities = require("blink.cmp").get_lsp_capabilities(),
+            })
+            require("mason-lspconfig").setup({
+                ensure_installed = {
+                    "clangd", "rust_analyzer", "pyright", "ts_ls",
+                    "html", "cssls", "emmet_language_server",
+                },
+                automatic_enable = true,
+            })
+        end,
     },
-  },
 
-  -- Auto-close brackets and quotes
-  { "windwp/nvim-autopairs", event = "InsertEnter", opts = {} },
+    -- Syntax highlighting
+    {
+        "nvim-treesitter/nvim-treesitter",
+        branch = "main",
+        lazy = false,
+        build = ":TSUpdate",
+        config = function()
+            require("nvim-treesitter").install({
+                "c", "cpp", "rust", "python", "javascript", "html", "css", "lua",
+            })
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = { "c", "cpp", "rust", "python", "javascript", "html", "css", "lua" },
+                callback = function() pcall(vim.treesitter.start) end,
+            })
+        end,
+    },
+
+    -- Fuzzy finder
+    {
+        "nvim-telescope/telescope.nvim",
+        dependencies = { "nvim-lua/plenary.nvim" },
+        cmd = "Telescope",
+        keys = {
+            { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
+            { "<leader>fg", "<cmd>Telescope live_grep<cr>",  desc = "Search text" },
+            { "<leader>fb", "<cmd>Telescope buffers<cr>",    desc = "Open buffers" },
+            { "<leader>fh", "<cmd>Telescope help_tags<cr>",  desc = "Help" },
+        },
+    },
+
+    -- File tree sidebar
+    {
+        "nvim-neo-tree/neo-tree.nvim",
+        branch = "v3.x",
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            "MunifTanjim/nui.nvim",
+            "nvim-tree/nvim-web-devicons",
+        },
+        cmd = "Neotree",
+        keys = {
+            { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle file tree" },
+        },
+        opts = {
+            filesystem = {
+                follow_current_file = { enabled = true },
+                use_libuv_file_watcher = true,
+            },
+        },
+    },
+
+    -- Format on save
+    {
+        "stevearc/conform.nvim",
+        event = "BufWritePre",
+        opts = {
+            formatters_by_ft = {
+                c = { "clang-format" },
+                cpp = { "clang-format" },
+                rust = { "rustfmt" },
+                python = { "black" },
+                javascript = { "prettier" },
+                html = { "prettier" },
+                css = { "prettier" },
+            },
+            format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
+        },
+    },
+
+    -- Auto-close brackets and quotes
+    { "windwp/nvim-autopairs", event = "InsertEnter", opts = {} },
 })
 
 vim.diagnostic.config({ virtual_text = true })
